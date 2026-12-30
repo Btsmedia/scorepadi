@@ -44,8 +44,8 @@ export function Feature({ m }) {
   const by = (side) => { const l = new Map(); (m.ev || []).filter((e) => (e.kind === 'g' || e.kind === 'r') && e.side === side).forEach((e) => { const k = e.who + e.kind; l.set(k, { who: last(e.who), red: e.kind === 'r', t: [...(l.get(k)?.t || []), `${e.min}'${e.note === 'Penalty' ? ' pen' : e.note === 'Own goal' ? ' og' : ''}`] }); }); return [...l.values()]; };
   const h = by('h'), a = by('a'), on = hasScore(m), codes = [look(m.h.name)[0], look(m.a.name)[0]], day = dayOf(m.ko), Side = ({ l, c }) => l.map((e, i) => <li key={i} className={c}>{e.red && <i className="cd r" />}<b>{e.who}</b> <span>{e.t.join(', ')}</span></li>);
   return <Link className="ft" href={matchUrl(m)} prefetch={false} scroll={false}><span className="fl"><span className="fk">{lgName(m)}</span><span className="fd"><Badge name={m.h.name} s={96} /><span className={`n ${on ? '' : 'ko'}`}>{on ? <>{m.hs}<i />{m.as}</> : time(m.ko)}</span><Badge name={m.a.name} s={96} /></span><span className="fn"><b>{m.h.name}</b><b>{m.a.name}</b></span></span>
-    <span className="fr"><span className="fh"><b>{codes[0]}</b><span className={isLive(m) ? 'hot' : 'm'}>{isLive(m) && <i className="dot" />}{on ? (isDone(m) ? 'FT' : label(m)) : weekday(day, dayOf())}</span><b>{codes[1]}</b></span>
-      {h.length + a.length > 0 ? <ul><Side l={h} c="" /><Side l={a} c="aw" /></ul> : <span className="fe">{on ? 'No goals yet' : <>Kick-off {time(m.ko)}<br />{dm(day)}</>}{m.venue && <><br />{m.venue}</>}</span>}<span className="fm">Details<Icon n="next" s={16} /></span></span></Link>;
+    <span className="fr"><span className="fh"><b>{codes[0]}</b><span className={isLive(m) ? 'hot' : 'm'}>{isLive(m) && <i className="dot" />}{on ? (isDone(m) ? 'FT' : label(m)) : 'v'}</span><b>{codes[1]}</b></span>
+      {h.length + a.length > 0 ? <ul><Side l={h} c="" /><Side l={a} c="aw" /></ul> : <span className="fe">{on ? 'No goals yet' : <>{day === dayOf() ? 'Today' : `${weekday(day)} ${dm(day)}`}<br />Kick-off {time(m.ko)}</>}{m.venue && <><br />{m.venue}</>}</span>}<span className="fm">Details<Icon n="next" s={16} /></span></span></Link>;
 }
 
 /* ---- one match, small ---- */
